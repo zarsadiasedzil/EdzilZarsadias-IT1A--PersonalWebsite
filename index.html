@@ -232,28 +232,44 @@
         }
 
         /* GALLERY */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-        }
+        
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+}
 
-        .gallery-item {
-            text-align: center;
-        }
+.gallery-item {
+    width: 100%;
+    overflow: hidden;
+    text-align: center;
+}
 
-        .gallery img {
-            width: 100%;
-            height: 190px;
-            object-fit: cover;
-            border: 5px solid white;
-            box-shadow: 0 3px 10px #0002;
-        }
+.gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 3px 10px #0002;
+}
 
-        .gallery p {
-            margin-top: 8px;
-            color: #667585;
-        }
+.gallery p {
+    margin-top: 8px;
+    color: #667585;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+
 
         /* CONTACT */
         .contact-container {
